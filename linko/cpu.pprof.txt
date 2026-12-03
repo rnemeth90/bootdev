@@ -1,0 +1,30 @@
+File: linko
+Type: cpu
+Time: 2026-12-02 09:48:24 EST
+Duration: 30.06s, Total samples = 7.96s (26.48%)
+Showing nodes accounting for 7.94s, 99.75% of 7.96s total
+Dropped 30 nodes (cum <= 0.04s)
+      flat  flat%   sum%        cum   cum%
+     7.23s 90.83% 90.83%      7.48s 93.97%  golang.org/x/crypto/blowfish.encryptBlock
+     0.36s  4.52% 95.35%      7.86s 98.74%  golang.org/x/crypto/blowfish.ExpandKey
+     0.27s  3.39% 98.74%      0.27s  3.39%  runtime.asyncPreempt
+     0.08s  1.01% 99.75%      0.08s  1.01%  runtime.pthread_cond_signal
+         0     0% 99.75%      0.06s  0.75%  _.goready.func1
+         0     0% 99.75%      7.86s 98.74%  golang.org/x/crypto/bcrypt.GenerateFromPassword
+         0     0% 99.75%      7.86s 98.74%  golang.org/x/crypto/bcrypt.bcrypt
+         0     0% 99.75%      7.86s 98.74%  golang.org/x/crypto/bcrypt.expensiveBlowfishSetup
+         0     0% 99.75%      7.86s 98.74%  golang.org/x/crypto/bcrypt.newFromPassword
+         0     0% 99.75%      7.86s 98.74%  main.(*server).handlerRedirect
+         0     0% 99.75%      7.87s 98.87%  main.(*server).requestIdMiddleware.func1
+         0     0% 99.75%      7.87s 98.87%  main.metricsMiddleware.func1
+         0     0% 99.75%      7.87s 98.87%  main.requestLogger.func1.func1
+         0     0% 99.75%      7.86s 98.74%  net/http.(*ServeMux).ServeHTTP
+         0     0% 99.75%      7.87s 98.87%  net/http.(*conn).serve
+         0     0% 99.75%      7.87s 98.87%  net/http.HandlerFunc.ServeHTTP
+         0     0% 99.75%      7.87s 98.87%  net/http.serverHandler.ServeHTTP
+         0     0% 99.75%      0.08s  1.01%  runtime.notewakeup
+         0     0% 99.75%      0.06s  0.75%  runtime.ready
+         0     0% 99.75%      0.08s  1.01%  runtime.semawakeup
+         0     0% 99.75%      0.08s  1.01%  runtime.startm
+         0     0% 99.75%      0.06s  0.75%  runtime.systemstack
+         0     0% 99.75%      0.08s  1.01%  runtime.wakep
