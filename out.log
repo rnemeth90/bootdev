@@ -1,0 +1,3 @@
+Nov 16 14:47:25.996 DBG Linko is running on http://localhost:8899 git_sha=unknown build_time=unknown env=/Applications/kitty.app/Contents/Resources/kitty/shell-integration/bash/kitty.bash hostname=ryans-MacBook-Pro.local
+Nov 16 14:47:41.977 INF Served request git_sha=unknown build_time=unknown env=/Applications/kitty.app/Contents/Resources/kitty/shell-integration/bash/kitty.bash hostname=ryans-MacBook-Pro.local method=GET path=/ client_ip=[::1]:52109 duration=148.208µs request_body_bytes=0 response_status=200 response_body_bytes=9008 request_id=RE4MDGCIZRFENMMVAHLJENLIRO
+Nov 16 15:44:12.962 DBG Linko is shutting down git_sha=unknown build_time=unknown env=/Applications/kitty.app/Contents/Resources/kitty/shell-integration/bash/kitty.bash hostname=ryans-MacBook-Pro.local
