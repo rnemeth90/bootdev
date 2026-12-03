@@ -19,6 +19,8 @@ import (
 	"boot.dev/linko/internal/store"
 	"gopkg.in/natefinch/lumberjack.v2"
 
+	_ "net/http/pprof"
+
 	"github.com/lmittmann/tint"
 	"github.com/mattn/go-isatty"
 	pkgerr "github.com/pkg/errors"
@@ -75,7 +77,7 @@ func requestLogger(logger *slog.Logger) func(http.Handler) http.Handler {
 			attrs := []any{
 				"method", r.Method,
 				"path", r.URL.Path,
-				"client_ip", r.RemoteAddr,
+				"client_ip", redactIP(r.RemoteAddr),
 				"duration", time.Since(start),
 				"request_body_bytes", body.n,
 				"response_status", rec.status,
