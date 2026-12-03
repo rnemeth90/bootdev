@@ -3,7 +3,9 @@ package main
 import (
 	"context"
 	"crypto/rand"
+	"net"
 	"net/http"
+	"strings"
 
 	"golang.org/x/crypto/bcrypt"
 
@@ -31,10 +33,34 @@ var allowedUsers = map[string]string{
 }
 
 func httpError(ctx context.Context, w http.ResponseWriter, status int, err error) {
+	// replace the raw error text for 401, 403, and 500 responses with a generic status message from http.StatusText.
+
 	if logCtx, ok := ctx.Value(logContextKey).(*LogContext); ok {
 		logCtx.Error = err
 	}
+	if status == http.StatusUnauthorized || status == http.StatusForbidden || status == http.StatusInternalServerError {
+		http.Error(w, http.StatusText(status), status)
+		return
+	}
 	http.Error(w, err.Error(), status)
+}
+
+func redactIP(ip string) string {
+	host, _, err := net.SplitHostPort(ip)
+	if err != nil {
+		host = ip
+	}
+	validIP := net.ParseIP(host)
+	if validIP == nil {
+		return "redacted"
+	}
+
+	if v4 := validIP.To4(); v4 != nil {
+		staged := strings.Split(v4.String(), ".")
+		return strings.Join(staged[:3], ".") + ".x"
+	}
+	staged := strings.Split(validIP.String(), ":")
+	return strings.Join(staged[:len(staged)-1], ":") + ":x"
 }
 
 func (s *server) requestIdMiddleware(next http.Handler) http.Handler {
@@ -52,12 +78,12 @@ func (s *server) authMiddleware(next http.Handler) http.Handler {
 	return http.HandlerFunc(func(w http.ResponseWriter, r *http.Request) {
 		username, password, ok := r.BasicAuth()
 		if !ok {
-			httpError(r.Context(), w, http.StatusUnauthorized, pkgerr.New("missing or invalid Authorization header"))
+			httpError(r.Context(), w, http.StatusUnauthorized, pkgerr.New("unauthorized"))
 			return
 		}
 		stored, exists := allowedUsers[username]
 		if !exists {
-			httpError(r.Context(), w, http.StatusUnauthorized, pkgerr.New("user not found"))
+			httpError(r.Context(), w, http.StatusUnauthorized, pkgerr.New("unauthorized"))
 			return
 		}
 		ok, err := s.validatePassword(password, stored)
@@ -67,7 +93,7 @@ func (s *server) authMiddleware(next http.Handler) http.Handler {
 			return
 		}
 		if !ok {
-			httpError(r.Context(), w, http.StatusUnauthorized, pkgerr.New("invalid password"))
+			httpError(r.Context(), w, http.StatusUnauthorized, pkgerr.New("unauthorized"))
 			return
 		}
 		if logCtx, ok := r.Context().Value(logContextKey).(*LogContext); ok {
